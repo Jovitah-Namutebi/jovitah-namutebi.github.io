@@ -1,24 +1,30 @@
 /* ============================================================
-   Colours. Change these to change the look of the whole site.
+   Colours. These are copied from awonon.github.io's own stylesheet
+   (its --maroon, --trench-blue, --bright-blue, --body-background,
+   --graphite variables), so our site now uses the same palette.
    ============================================================ */
 :root {
-  --background: #f6f7fb;  /* soft lavender-white, instead of plain white */
-  --text: #1f2328;
-  --heading: #16175f;     /* deep navy, used for the name and section headings */
-  --muted: #496782;       /* slate blue, used for the role line and small labels */
-  --accent: #3579f6;      /* vivid blue, used for links */
-  --line: #e1e4ee;
+  --background: #f6f7fb;  /* soft lavender-white page background */
+  --text: #506578;        /* body paragraph text ("graphite") */
+  --heading: #161763;     /* name + section headings ("maroon") */
+  --muted: #406885;       /* role line and small labels ("trench-blue") */
+  --accent: #007bff;      /* links ("bright-blue") */
+  --line: #c0c0c0;        /* divider lines under headings ("silver") */
+  --navbar-bg: #20364c;   /* dark navy top menu bar ("nd-blue") */
 }
 
-/* Dark mode: used automatically when the visitor's computer is in dark mode */
+/* Dark mode: used automatically when the visitor's computer is in dark mode.
+   The reference site has no dark mode, so these are just darker versions
+   of the same palette. */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #15171a;
-    --text: #e8eaed;
-    --heading: #c7d2f5;
-    --muted: #9fb3c8;
-    --accent: #7ba6fb;
+    --text: #c7d0d9;
+    --heading: #aab3f0;
+    --muted: #8fb0c9;
+    --accent: #6cb2ff;
     --line: #2c3036;
+    --navbar-bg: #0e1620;
   }
 }
 
@@ -33,13 +39,13 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Roboto", system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.65;
 }
 
 main {
-  max-width: 820px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -48,8 +54,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 h1, h2, .title {
-  font-family: "Source Serif 4", Georgia, serif;
-  font-weight: 600;
+  font-family: "Roboto", system-ui, sans-serif;
+  font-weight: 700;
   color: var(--heading);
 }
 
@@ -59,7 +65,7 @@ h2 {
   font-size: 1.5rem;
   margin: 0 0 20px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
 }
 
 section { padding: 48px 0 8px; scroll-margin-top: 60px; }
@@ -75,24 +81,23 @@ section { padding: 48px 0 8px; scroll-margin-top: 60px; }
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  max-width: 820px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 14px 16px;
-  background: var(--background);
-  border-bottom: 1px solid var(--line);
+  background: var(--navbar-bg);
 }
 
-.menu .name-link { color: var(--text); font-weight: 600; }
+.menu .name-link { color: #ffffff; font-weight: 600; }
 .menu-links { display: flex; gap: 20px; }
-.menu-links a { color: var(--muted); font-weight: 500; }
-.menu-links a:hover { color: var(--accent); text-decoration: none; }
+.menu-links a { color: rgba(255, 255, 255, 0.85); font-weight: 500; }
+.menu-links a:hover { color: #ffffff; text-decoration: none; }
 
 /* ============================================================
    About section
    ============================================================ */
 .about {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 1fr 2fr;
   gap: 40px;
   align-items: start;
 }
@@ -100,11 +105,13 @@ section { padding: 48px 0 8px; scroll-margin-top: 60px; }
 /* Left sidebar: photo, address, email, social links */
 .side { font-size: 0.9rem; }
 
+/* No fixed height/crop: the photo just scales to the column width,
+   like the reference site's "img-fluid" photo. */
 .photo {
   width: 100%;
-  height: 320px;
-  object-fit: cover;
+  height: auto;
   border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
   background: var(--line);
   margin-bottom: 14px;
 }
@@ -112,7 +119,7 @@ section { padding: 48px 0 8px; scroll-margin-top: 60px; }
 .address { color: var(--muted); margin: 0 0 10px; }
 .side-link { margin: 0 0 4px; }
 
-.role { color: var(--muted); margin: 0 0 18px; }
+.role { color: var(--muted); margin: 0 0 18px; font-weight: 600; }
 .fields { font-size: 0.95rem; }
 .contact { font-weight: 500; }
 .dot { color: var(--muted); margin: 0 8px; }
@@ -124,7 +131,7 @@ section { padding: 48px 0 8px; scroll-margin-top: 60px; }
   padding: 0;
 }
 .edu-list li {
-  margin-bottom: 8px;
+  padding: 4px 0;
   font-size: 0.97rem;
   color: var(--muted);
 }
@@ -134,7 +141,7 @@ section { padding: 48px 0 8px; scroll-margin-top: 60px; }
 @media (max-width: 640px) {
   .about { grid-template-columns: 1fr; gap: 20px; }
   .side { display: flex; flex-direction: column; align-items: flex-start; }
-  .photo { width: 180px; height: 220px; }
+  .photo { width: 180px; }
   .menu-links { gap: 14px; }
 }
 
@@ -165,7 +172,7 @@ details p {
   margin: 8px 0 0;
   padding-left: 14px;
   border-left: 2px solid var(--line);
-  color: var(--muted);
+  color: var(--text);
   font-size: 0.97rem;
 }
 
@@ -191,7 +198,7 @@ details p {
    Footer
    ============================================================ */
 footer {
-  max-width: 820px;
+  max-width: 960px;
   margin: 48px auto 0;
   padding: 20px 16px 40px;
   border-top: 1px solid var(--line);
