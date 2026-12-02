@@ -2,11 +2,12 @@
    Colours. Change these to change the look of the whole site.
    ============================================================ */
 :root {
-  --background: #ffffff;
+  --background: #f6f7fb;  /* soft lavender-white, instead of plain white */
   --text: #1f2328;
-  --muted: #5b6370;
-  --accent: #1d4e89;      /* links and highlights */
-  --line: #e4e6ea;
+  --heading: #16175f;     /* deep navy, used for the name and section headings */
+  --muted: #496782;       /* slate blue, used for the role line and small labels */
+  --accent: #3579f6;      /* vivid blue, used for links */
+  --line: #e1e4ee;
 }
 
 /* Dark mode: used automatically when the visitor's computer is in dark mode */
@@ -14,8 +15,9 @@
   :root {
     --background: #15171a;
     --text: #e8eaed;
-    --muted: #a0a7b1;
-    --accent: #8ab4f8;
+    --heading: #c7d2f5;
+    --muted: #9fb3c8;
+    --accent: #7ba6fb;
     --line: #2c3036;
   }
 }
@@ -48,6 +50,7 @@ a:hover { text-decoration: underline; }
 h1, h2, .title {
   font-family: "Source Serif 4", Georgia, serif;
   font-weight: 600;
+  color: var(--heading);
 }
 
 h1 { font-size: 2.1rem; margin: 0 0 4px; line-height: 1.2; }
